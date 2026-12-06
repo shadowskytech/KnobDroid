@@ -9,6 +9,7 @@
     <string name="device_status_no_usb">No USB device detected</string>
     <string name="grant_permission_button">Grant Permission</string>
     <string name="toast_error_prefix">Error: %s</string>
+    <string name="toast_usb_permission_denied">USB permission denied</string>
     <string name="toast_apple_dac_not_found">Apple USB DAC not found</string>
     <string name="toast_volume_success">Volume applied successfully</string>
     <string name="toast_volume_error">Error applying volume: error code %d</string>

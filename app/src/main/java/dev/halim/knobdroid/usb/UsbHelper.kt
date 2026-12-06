@@ -25,6 +25,10 @@ object UsbHelper {
     usbManager: UsbManager,
     block: (Int) -> Unit,
   ): Result<String> {
+    if (!usbManager.hasPermission(device)) {
+      return Result.failure(Exception("USB permission not granted"))
+    }
+
     val connection =
       usbManager.openDevice(device)
         ?: return Result.failure(Exception("Failed to open USB connection"))

@@ -5,43 +5,78 @@
 #include <jni.h>
 #include <assert.h>
 
+namespace {
+struct ScopedUsbSession {
+    libusb_context *ctx = nullptr;
+    libusb_device_handle *devh = nullptr;
+
+    ~ScopedUsbSession() {
+        if (devh != nullptr) {
+            libusb_close(devh);
+        }
+        if (ctx != nullptr) {
+            libusb_exit(ctx);
+        }
+    }
+
+    int open(int fileDescriptor) {
+        libusb_init_option option{};
+        option.option = LIBUSB_OPTION_NO_DEVICE_DISCOVERY;
+        int r = libusb_init_context(&ctx, &option, 1);
+        if (r < 0) {
+            return r;
+        }
+        r = libusb_wrap_sys_device(ctx, static_cast<intptr_t>(fileDescriptor), &devh);
+        if (r < 0 || devh == nullptr) {
+            return r < 0 ? r : LIBUSB_ERROR_OTHER;
+        }
+        return LIBUSB_SUCCESS;
+    }
+};
+}  // namespace
+
 std::string connect_device(int fileDescriptor) {
-    libusb_context *ctx;
-    libusb_device_handle *devh;
-    int r = 0;
+    ScopedUsbSession session;
+    if (session.open(fileDescriptor) < 0) {
+        return "";
+    }
 
-    libusb_set_option(nullptr, LIBUSB_OPTION_NO_DEVICE_DISCOVERY, NULL);        //
-    libusb_init(nullptr);
-    libusb_wrap_sys_device(nullptr, (intptr_t) fileDescriptor, &devh);
+    auto device = libusb_get_device(session.devh);
+    if (device == nullptr) {
+        return "";
+    }
+    print_device(device, session.devh);
 
-    auto device = libusb_get_device(devh);
-    print_device(device, devh);
-
-    libusb_reset_device(devh);
-
-    return get_device_name(device, devh);
+    return get_device_name(device, session.devh);
 }
 
-void setVolume(int fileDescriptor, unsigned char *data) {
-    libusb_device_handle *devh;
-    libusb_wrap_sys_device(nullptr, (intptr_t) fileDescriptor, &devh);
+int setVolume(int fileDescriptor, unsigned char *data) {
+    ScopedUsbSession session;
+    int r = session.open(fileDescriptor);
+    if (r < 0) {
+        return r;
+    }
 
-    libusb_detach_kernel_driver(devh, 0);
-    libusb_claim_interface(devh, 0);
-    libusb_release_interface(devh, 0);
+    // Reattach snd-usb-audio on release instead of resetting the USB device.
+    libusb_set_auto_detach_kernel_driver(session.devh, 1);
 
-    //unsigned char mesg2[2] = {0x00,0x00};
-    libusb_control_transfer(devh, 0b00100001, 0x1, 0x0201, 0x0200, data, 2, 500);
-    libusb_control_transfer(devh, 0b00100001, 0x1, 0x0202, 0x0200, data, 2, 500);
+    r = libusb_claim_interface(session.devh, 0);
+    if (r < 0) {
+        return r;
+    }
 
-    libusb_reset_device(devh);
-}
+    int r1 = libusb_control_transfer(session.devh, 0b00100001, 0x1, 0x0201, 0x0200, data, 2, 500);
+    int r2 = libusb_control_transfer(session.devh, 0b00100001, 0x1, 0x0202, 0x0200, data, 2, 500);
 
-unsigned char* as_unsigned_char_array(JNIEnv *env, jbyteArray array) {
-    int len = env->GetArrayLength (array);
-    unsigned char* buf = new unsigned char[len];
-    env->GetByteArrayRegion (array, 0, len, reinterpret_cast<jbyte*>(buf));
-    return buf;
+    libusb_release_interface(session.devh, 0);
+
+    if (r1 < 0) {
+        return r1;
+    }
+    if (r2 < 0) {
+        return r2;
+    }
+    return 0;
 }
 
 extern "C" JNIEXPORT jstring JNICALL
@@ -63,6 +98,11 @@ Java_dev_halim_knobdroid_usb_NativeUsbLib_setDeviceVolume(
         jint fileDescriptor,
         jbyteArray volume) {
 
-    setVolume(fileDescriptor, as_unsigned_char_array(env, volume));
-    return 0;
+    if (volume == nullptr || env->GetArrayLength(volume) < 2) {
+        return LIBUSB_ERROR_INVALID_PARAM;
+    }
+
+    unsigned char data[2]{};
+    env->GetByteArrayRegion(volume, 0, 2, reinterpret_cast<jbyte*>(data));
+    return setVolume(fileDescriptor, data);
 }

@@ -1,9 +1,13 @@
 name: android-pr
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   debug-build:
@@ -33,5 +37,18 @@ jobs:
       - name: Make Gradle executable
         run: chmod +x ./gradlew
 
+      - name: Run Unit Tests
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Run Android Lint
+        continue-on-error: true
+        run: ./gradlew :app:lintDebug
+
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: knobdroid-debug-${{ github.sha }}
+          path: app/build/outputs/apk/debug/*.apk
