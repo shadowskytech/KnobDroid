@@ -16,7 +16,6 @@ import android.os.Looper
 import android.util.Log
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import androidx.core.content.edit
 import dev.halim.knobdroid.AppConstants
 import dev.halim.knobdroid.R
 import java.util.concurrent.Executors
@@ -45,11 +44,12 @@ object VolumeActionHelper {
 
         val volumePercent = requestedVolume ?: run {
             val enabled = sharedPreferences.getBoolean(AppConstants.PreferenceKeys.VOLUME_ENABLED, AppConstants.PreferenceKeys.DEFAULT_VOLUME_ENABLED)
-            if (enabled) 100 else 0
-        }
-
-        if (requestedVolume != null) {
-            sharedPreferences.edit { putBoolean(AppConstants.PreferenceKeys.VOLUME_ENABLED, volumePercent == 100) }
+            if (!enabled) {
+                Log.d(TAG, "Auto apply disabled, skipping")
+                onComplete()
+                return
+            }
+            100
         }
 
         val appContext = context.applicationContext

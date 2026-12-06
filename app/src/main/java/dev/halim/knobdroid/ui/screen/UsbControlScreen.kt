@@ -127,7 +127,7 @@ fun UsbControlScreen(
         volumeEnabled.value = isChecked
         sharedPreferences.edit { putBoolean(AppConstants.PreferenceKeys.VOLUME_ENABLED, isChecked) }
       },
-      onApplyVolume = { onApplyVolume(if (volumeEnabled.value) 100 else 0) },
+      onApplyVolume = { onApplyVolume(100) },
     )
   }
 }
