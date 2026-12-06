@@ -15,4 +15,8 @@
     <string name="toast_volume_error">Error applying volume: error code %d</string>
     <string name="crash_toast_text">KnobDroid crashed. Report saved to Downloads/KnobDroid.</string>
     <string name="auto_apply">Auto apply</string>
+    <string name="apply_volume_hint">Pause audio ~3s before applying, or replug DAC if sound cuts out.</string>
+    <string name="playback_warning_title">Audio is playing</string>
+    <string name="playback_warning_message">Applying while audio is playing can stop USB sound until you replug your DAC.</string>
+    <string name="playback_warning_apply_anyway">Apply anyway</string>
 </resources>

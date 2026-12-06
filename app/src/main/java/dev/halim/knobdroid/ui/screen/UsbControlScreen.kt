@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbManager
+import android.media.AudioManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -19,12 +20,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -36,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -79,6 +83,10 @@ fun UsbControlScreen(
     )
   }
   val deviceName = remember { mutableStateOf(defaultStatusText) }
+  var showPlaybackWarning by remember { mutableStateOf(false) }
+  val audioManager = remember(androidContext) {
+    androidContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+  }
 
   DisposableEffect(androidContext) {
     val usbManager = androidContext.getSystemService(Context.USB_SERVICE) as UsbManager
@@ -127,8 +135,37 @@ fun UsbControlScreen(
         volumeEnabled.value = isChecked
         sharedPreferences.edit { putBoolean(AppConstants.PreferenceKeys.VOLUME_ENABLED, isChecked) }
       },
-      onApplyVolume = { onApplyVolume(100) },
+      onApplyVolume = {
+        if (audioManager.isMusicActive) {
+          showPlaybackWarning = true
+        } else {
+          onApplyVolume(100)
+        }
+      },
     )
+
+    if (showPlaybackWarning) {
+      AlertDialog(
+        onDismissRequest = { showPlaybackWarning = false },
+        title = { Text(stringResource(R.string.playback_warning_title)) },
+        text = { Text(stringResource(R.string.playback_warning_message)) },
+        confirmButton = {
+          TextButton(
+            onClick = {
+              showPlaybackWarning = false
+              onApplyVolume(100)
+            }
+          ) {
+            Text(stringResource(R.string.playback_warning_apply_anyway))
+          }
+        },
+        dismissButton = {
+          TextButton(onClick = { showPlaybackWarning = false }) {
+            Text(stringResource(android.R.string.cancel))
+          }
+        },
+      )
+    }
   }
 }
 
@@ -153,6 +190,16 @@ fun UsbControlScreenContent(
     Spacer(modifier = Modifier.height(16.dp))
 
     ApplyButton(onClick = onApplyVolume)
+
+    Spacer(modifier = Modifier.height(8.dp))
+
+    Text(
+      text = stringResource(R.string.apply_volume_hint),
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+      textAlign = TextAlign.Center,
+      modifier = Modifier.padding(horizontal = 8.dp),
+    )
   }
 }
 
