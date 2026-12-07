@@ -24,7 +24,7 @@ class CrashFileReportSender : ReportSender {
     val values = ContentValues().apply {
       put(MediaStore.Downloads.DISPLAY_NAME, filename)
       put(MediaStore.Downloads.MIME_TYPE, "text/plain")
-      put(MediaStore.Downloads.RELATIVE_PATH, "Download/KnobDroid")
+      put(MediaStore.Downloads.RELATIVE_PATH, "Download/DroidDac")
       put(MediaStore.Downloads.IS_PENDING, 1)
     }
     val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)

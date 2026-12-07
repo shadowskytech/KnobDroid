@@ -1,59 +1,63 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="512"
     android:viewportHeight="512">
-  <group android:scaleX="0.91"
-      android:scaleY="0.91"
-      android:translateX="23.04"
-      android:translateY="23.04">
+  <group
+      android:scaleX="0.96"
+      android:scaleY="0.96"
+      android:translateX="10.24"
+      android:translateY="10.24">
+    <!-- Flanking waveform bars -->
     <path
-        android:pathData="M374,48H138C88.29,48 48,88.29 48,138V374C48,423.71 88.29,464 138,464H374C423.71,464 464,423.71 464,374V138C464,88.29 423.71,48 374,48Z"
-        android:fillColor="#212121"/>
+        android:fillColor="#FFFFFF"
+        android:pathData="M118,218H118A8,8 0,0 1,126 226V254A8,8 0,0 1,118 262H118A8,8 0,0 1,110 254V226A8,8 0,0 1,118 218Z"/>
     <path
-        android:pathData="M256,416C344.37,416 416,344.37 416,256C416,167.63 344.37,96 256,96C167.63,96 96,167.63 96,256C96,344.37 167.63,416 256,416Z"
-        android:fillAlpha="0.2">
-      <aapt:attr name="android:fillColor">
-        <gradient
-            android:centerX="256"
-            android:centerY="256"
-            android:gradientRadius="160"
-            android:type="radial">
-          <item android:offset="0" android:color="#FF1A1A1A"/>
-          <item android:offset="1" android:color="#003DDC84"/>
-        </gradient>
-      </aapt:attr>
-    </path>
+        android:fillColor="#FFFFFF"
+        android:pathData="M144,192H144A8,8 0,0 1,152 200V280A8,8 0,0 1,144 288H144A8,8 0,0 1,136 280V200A8,8 0,0 1,144 192Z"/>
     <path
-        android:pathData="M256,396C333.32,396 396,333.32 396,256C396,178.68 333.32,116 256,116C178.68,116 116,178.68 116,256C116,333.32 178.68,396 256,396Z"
-        android:strokeWidth="4"
-        android:strokeColor="#333333">
-      <aapt:attr name="android:fillColor">
-        <gradient
-            android:startX="256"
-            android:startY="116"
-            android:endX="256"
-            android:endY="396"
-            android:type="linear">
-          <item android:offset="0" android:color="#FF454545"/>
-          <item android:offset="1" android:color="#FF1A1A1A"/>
-        </gradient>
-      </aapt:attr>
-    </path>
+        android:fillColor="#FFFFFF"
+        android:pathData="M170,206H170A8,8 0,0 1,178 214V266A8,8 0,0 1,170 274H170A8,8 0,0 1,162 266V214A8,8 0,0 1,170 206Z"/>
     <path
-        android:pathData="M256,376C322.27,376 376,322.27 376,256C376,189.73 322.27,136 256,136C189.73,136 136,189.73 136,256C136,322.27 189.73,376 256,376Z"
-        android:strokeWidth="2"
+        android:fillColor="#FFFFFF"
+        android:pathData="M342,206H342A8,8 0,0 1,350 214V266A8,8 0,0 1,342 274H342A8,8 0,0 1,334 266V214A8,8 0,0 1,342 206Z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M368,192H368A8,8 0,0 1,376 200V280A8,8 0,0 1,368 288H368A8,8 0,0 1,360 280V200A8,8 0,0 1,368 192Z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M394,218H394A8,8 0,0 1,402 226V254A8,8 0,0 1,394 262H394A8,8 0,0 1,386 254V226A8,8 0,0 1,394 218Z"/>
+
+    <!-- USB-C tip with punched contact holes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M237,114H275A11,11 0,0 1,286 125V152H226V125A11,11 0,0 1,237 114ZM238,126V142H250V126ZM262,126V142H274V126Z"/>
+
+    <!-- DAC dongle outline -->
+    <path
         android:fillColor="#00000000"
-        android:strokeColor="#424242"/>
+        android:strokeWidth="10"
+        android:strokeColor="#FFFFFF"
+        android:pathData="M222,154H290A24,24 0,0 1,314 178V290A24,24 0,0 1,290 314H222A24,24 0,0 1,198 290V178A24,24 0,0 1,222 154Z"/>
+
+    <!-- Internal 3-bar EQ -->
     <path
-        android:pathData="M178.22,166.9C175.09,163.78 170.03,163.78 166.9,166.9C163.78,170.03 163.78,175.09 166.9,178.22L190.95,202.26C194.07,205.38 199.14,205.38 202.26,202.26C205.38,199.14 205.38,194.07 202.26,190.95L178.22,166.9Z"
-        android:fillColor="#fff"/>
+        android:fillColor="#FFFFFF"
+        android:pathData="M234,218H234A7,7 0,0 1,241 225V257A7,7 0,0 1,234 264H234A7,7 0,0 1,227 257V225A7,7 0,0 1,234 218Z"/>
     <path
-        android:pathData="M181.05,164.08C176.36,159.39 168.76,159.39 164.08,164.08C159.39,168.76 159.39,176.36 164.08,181.05L188.12,205.09C192.8,209.77 200.4,209.77 205.09,205.09C209.77,200.4 209.77,192.8 205.09,188.12L181.05,164.08Z"
-        android:strokeAlpha="0.3"
-        android:strokeWidth="4"
-        android:fillColor="#00000000"
-        android:strokeColor="#fff"/>
+        android:fillColor="#FFFFFF"
+        android:pathData="M256,192H256A7,7 0,0 1,263 199V257A7,7 0,0 1,256 264H256A7,7 0,0 1,249 257V199A7,7 0,0 1,256 192Z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M278,206H278A7,7 0,0 1,285 213V257A7,7 0,0 1,278 264H278A7,7 0,0 1,271 257V213A7,7 0,0 1,278 206Z"/>
+
+    <!-- Cable collar and stem -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M241,316H271A7,7 0,0 1,278 323V333A7,7 0,0 1,271 340H241A7,7 0,0 1,234 333V323A7,7 0,0 1,241 316Z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M256,340H256A11,11 0,0 1,267 351V375A11,11 0,0 1,256 386H256A11,11 0,0 1,245 375V351A11,11 0,0 1,256 340Z"/>
   </group>
 </vector>

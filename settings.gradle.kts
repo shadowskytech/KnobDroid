@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "KnobDroid"
+rootProject.name = "DroidDac"
 
 include(":app")

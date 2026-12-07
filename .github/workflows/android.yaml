@@ -82,7 +82,7 @@ jobs:
       - name: Rename APK with tag name
         if: startsWith(github.ref, 'refs/tags/')
         run: |
-          mv ${{ steps.sign_app.outputs.signedFile }} ./app/build/outputs/apk/release/knobdroid-${{ github.ref_name }}.apk
+          mv ${{ steps.sign_app.outputs.signedFile }} ./app/build/outputs/apk/release/droiddac-${{ github.ref_name }}.apk
 
       - name: Resolve release notes file
         if: startsWith(github.ref, 'refs/tags/')
@@ -100,7 +100,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: actions/upload-artifact@v7
         with:
-          name: knobdroid-${{ github.ref_name }}.apk
+          name: droiddac-${{ github.ref_name }}.apk
           path: |
             ./app/build/outputs/apk/release/
 
@@ -108,7 +108,7 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/upload-artifact@v7
         with:
-          name: knobdroid-${{ github.sha }}.apk
+          name: droiddac-${{ github.sha }}.apk
           path: |
             ./app/build/outputs/apk/release/
 
@@ -116,5 +116,5 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v3
         with:
-          files: ./app/build/outputs/apk/release/knobdroid-${{ github.ref_name }}.apk
+          files: ./app/build/outputs/apk/release/droiddac-${{ github.ref_name }}.apk
           body_path: ${{ steps.release_notes.outputs.path }}

@@ -1,120 +1,61 @@
-<h1 align="center">KnobDroid</h1>
+<h1 align="center">DroidDac</h1>
 <p align="center">
-  <b>Fixes low volume on the Apple USB-C dongle on Android</b>
+  <b>Fixes low hardware volume on the Apple USB-C to 3.5 mm DAC on Android</b>
 </p>
 
 <p align="center">
-  <a href="https://github.com/100nandoo/KnobDroid/releases/latest">
-    <img src="https://img.shields.io/github/v/release/100nandoo/KnobDroid?style=flat-square&color=blue" alt="latest release">
+  <a href="https://github.com/shadowskytech/DroidDac/releases/latest">
+    <img src="https://img.shields.io/github/v/release/shadowskytech/DroidDac?style=flat-square&color=88C0D0" alt="latest release">
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/100nandoo/KnobDroid?style=flat-square&color=blue" alt="license">
+    <img src="https://img.shields.io/github/license/shadowskytech/DroidDac?style=flat-square&color=81A1C1" alt="license">
   </a>
-  <a href="https://github.com/100nandoo/KnobDroid/releases">
-    <img src="https://img.shields.io/github/downloads/100nandoo/KnobDroid/total?style=flat-square&color=brightgreen" alt="downloads">
+  <a href="https://github.com/shadowskytech/DroidDac/releases">
+    <img src="https://img.shields.io/github/downloads/shadowskytech/DroidDac/total?style=flat-square&color=8FBCBB" alt="downloads">
   </a>
 </p>
 
-<p align="center">
-  <a href="#download"><b>Download</b></a> &bull;
-  <a href="#what-it-does"><b>What it does</b></a> &bull;
-  <a href="#screenshots"><b>Screenshots</b></a> &bull;
-  <a href="#setup"><b>Setup</b></a> &bull;
-  <a href="#star-history"><b>Star History</b></a>
-</p>
-
-KnobDroid is a small Android app for one specific problem: the Apple USB-C to 3.5 mm headphone adapter can sound much quieter on Android than it should. This app listens for the dongle, asks for USB access, and sends the hardware command needed to apply the volume fix automatically.
-
-I built it for the US version of the Apple dongle, but it may also work with other UAC2 DACs that respond to the same command.
+DroidDac detects an attached Apple USB-C DAC (`0x05AC:0x110A`), requests USB permission if needed, and sets the DAC hardware gain to 100% (`0x7FFF`).
 
 > [!IMPORTANT]
-> Once setup is done, the fix runs automatically when the dongle is connected. You do not need to open the app every time.
-
-## Screenshots
-
-<details>
-  <summary>expand</summary>
-  <br>
-
-<img src="images/marketing/phone/01-hero-android-portrait-1080x1920.png" width="250"> | <img src="images/marketing/phone/02-quiet-dongles-android-portrait-1080x1920.png" width="250"><img src="images/marketing/phone/03-auto-detect-android-portrait-1080x1920.png" width="250">
-
-</details>
+> Once **Auto apply** is enabled and Android is set to always open DroidDac on plug-in, the volume fix runs in the background without opening the main window.
 
 ## Download
 
-<p align="center">
-  <table align="center">
-    <tr>
-      <td align="center"><b>Stable release</b></td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/100nandoo/KnobDroid/releases/latest">
-          <img src="https://img.shields.io/badge/Download-Latest_APK-black?style=for-the-badge&logo=github" alt="Download APK">
-        </a>
-      </td>
-    </tr>
-  </table>
-</p>
-
-## What it does
-
-On some Android phones, the Apple USB-C dongle starts with a low hardware volume level. Android audio controls alone do not always fix that, because the problem is inside the DAC.
-
-KnobDroid watches for the device and, when it appears, it:
-
-1. Detects the dongle.
-2. Requests the USB permission it needs.
-3. Sends the UAC2 hardware command.
-4. Finishes quietly in the background.
-
-## Features
-
-- Automatically runs when the supported device is attached
-- Sends a simple hardware on or off command without extra setup
-- Stays out of the way after the command is applied
-- Built with Jetpack Compose
-- Focused on the US Apple USB-C to 3.5 mm headphone adapter
+Get the latest signed APK from [GitHub Releases](https://github.com/shadowskytech/DroidDac/releases/latest).
 
 ## Setup
 
-1. Open the app once and choose whether the hardware command should be on or off.
-2. Approve the USB and audio permission prompts. If Android asks, choose "Always open KnobDroid" so it can handle the dongle automatically.
-3. Plug in the DAC. A toast confirms when the command has been applied.
+1. Open **DroidDac** and grant the required audio permission.
+2. Enable **Auto apply** if you want the gain fix applied automatically on DAC attach.
+3. Plug in your DAC and accept Android's USB prompt (choose **Always** to avoid repeated prompts).
+4. For manual **Apply Volume Fix**, pause audio playback ~3 seconds before applying to avoid cutting out USB audio output until replug.
 
 ## Building from source
 
 ```bash
-git clone --recurse-submodules https://github.com/100nandoo/KnobDroid.git
+git clone --recurse-submodules https://github.com/shadowskytech/DroidDac.git
+cd DroidDac
+./gradlew :app:assembleDebug
 ```
 
-1. Open the project in Android Studio 2024.1.1 or newer.
-2. Install NDK `28.2.13676358` and CMake `3.22.1` from the SDK Manager.
-3. Build and run it on your device.
+Requirements:
+- Android 10 (API 29) or higher
+- NDK `28.2.13676358` and CMake `3.22.1` (when building locally)
 
-## Requirements
+## Fork & Modifications (December 2026)
 
-- Android 9.0 (API 28) or higher
-- A UAC2-compliant USB DAC, such as the Apple USB-C to 3.5 mm adapter
+DroidDac is a modified fork of [100nandoo/KnobDroid](https://github.com/100nandoo/KnobDroid), originally built on [ibaiGorordo/libusbAndroidTest](https://github.com/ibaiGorordo/libusbAndroidTest) and [polhdez/usbDacVolumeAndroid](https://github.com/polhdez/usbDacVolumeAndroid).
 
-## Tech stack
-
-- Kotlin
-- Jetpack Compose
-- C++ and JNI for direct USB communication
-
-## Credits
-
-This project builds on earlier work from [ibaiGorordo/libusbAndroidTest](https://github.com/ibaiGorordo/libusbAndroidTest) and [polhdez/usbDacVolumeAndroid](https://github.com/polhdez/usbDacVolumeAndroid).
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=100nandoo/KnobDroid&type=Date)](https://star-history.com/#100nandoo/KnobDroid&Date)
+Notable changes in this fork:
+- Rebranded to **DroidDac** with Nord palette theme and launcher icon set
+- Added direct UAC2 device-recipient write (`0x20`/`0xA0`) before interface-detach fallback (`0x21`)
+- Fixed `libusb` session cleanup and uninitialized product-string buffer
+- Added `UsbManager` permission request handling, decoupled `Auto apply` toggle, and active-playback manual apply warning
 
 ## License
 
-KnobDroid is open source under the GNU General Public License v3.0.
+Licensed under the GNU General Public License v3.0 — see [LICENSE](LICENSE).
 
----
-
-Copyright (c) 2026 100nandoo
+Upstream Copyright (c) 2026 100nandoo  
+DroidDac modifications (c) 2026 shadowskytech
